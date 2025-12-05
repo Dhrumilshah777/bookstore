@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>book-store</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+        }
+        .header {
+            background: rgb(0, 149, 99);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 15px;
+            margin-top: 5px;
+            color: #444;
+        }
+
+        .add-btn {
+            display: block;
+            width: 180px;
+            margin: 25px auto;
+            padding: 12px;
+            background: rgb(0, 149, 99);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 20px 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+       
+        .card img {
+            width: 140px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #2c3e50;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .author {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .edit-btn, .delete-btn {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        .edit-btn {
+            background: #3498db;
+        }
+        .delete-btn {
+            background: #e74c3c;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="header">Bookstore</div>
+
+    <a class="add-btn" href="/add">+ Add New Book</a>
+
+    <div class="book-grid">
+
+        <% books.forEach(book => { %>
+        <div class="card">
+
+            <% if(book.image){ %>
+                <img src="/<%= book.image %>" alt="Book Image">
+            <% } else { %>
+                <img src="https://via.placeholder.com/140x200?text=No+Image">
+            <% } %>
+
+            <div class="price">₹<%= book.price %></div>
+
+            <div class="title"><%= book.title %></div>
+            <div class="author"><%= book.authorName %></div>
+
+              <div class="author"><%= book.description %></div>
+            <a class="edit-btn" href="/edit/<%= book._id %>">Edit</a>
+            <a class="delete-btn" href="/delete/<%= book._id %>"
+                onclick="return confirm('Delete this book?');">Delete</a>
+
+        </div>
+        <% }) %>
+
+    </div>
+
+</body>
+</html>
